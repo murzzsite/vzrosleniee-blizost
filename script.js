@@ -1,5 +1,16 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/Q5LUG6GPMP';
 const TG_LINK = 'https://t.me/vzrosleniee';
+// Окна для бесплатной беседы, время МОСКОВСКОЕ. Для каждого дня недели список времён "ЧЧ:ММ".
+// Пустой список [] значит, что в этот день окон нет. Подробности в README.md.
+const SLOTS = {
+  'понедельник': [],
+  'вторник': ['10:00', '10:15', '10:30', '10:45', '11:00', '11:15', '11:30'],
+  'среда': [],
+  'четверг': [],
+  'пятница': [],
+  'суббота': [],
+  'воскресенье': []
+};
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -97,6 +108,57 @@ const TG_LINK = 'https://t.me/vzrosleniee';
   }
 
 
+  // окна для записи (время МСК)
+  let chosenSlot = '';
+  let resetSlots = () => {};
+  const slotBox = $('#slots');
+  if (slotBox) {
+    const WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+    const SH = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    const pad = n => String(n).padStart(2, '0');
+    const msk = new Date(Date.now() + 3 * 3600 * 1000); // «сейчас» по Москве в UTC-геттерах
+    const nowMin = msk.getUTCHours() * 60 + msk.getUTCMinutes();
+    const days = [];
+    for (let i = 0; i < 14; i++) {
+      const d = new Date(Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate() + i));
+      const wd = d.getUTCDay();
+      let times = (SLOTS[WD[wd]] || []).filter(t => /^\d{1,2}:\d{2}$/.test(t));
+      if (i === 0) times = times.filter(t => { const [h, m] = t.split(':'); return +h * 60 + +m >= nowMin + 60; });
+      const dm = pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1);
+      if (times.length) days.push({ label: SH[wd] + ' ' + dm, full: WD[wd] + ' ' + dm, times });
+    }
+    if (days.length) {
+      const dBox = $('#slotDays'), tBox = $('#slotTimes'), out = $('#slotChosen');
+      let curDay = -1;
+      const showChosen = () => { out.textContent = chosenSlot ? 'Окно: ' + chosenSlot : ''; };
+      const renderTimes = () => {
+        tBox.textContent = '';
+        days[curDay].times.forEach(t => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+          const val = days[curDay].full + ', ' + t + ' МСК';
+          b.setAttribute('aria-pressed', String(val === chosenSlot));
+          b.addEventListener('click', () => {
+            chosenSlot = chosenSlot === val ? '' : val;
+            $$('button', tBox).forEach(x => x.setAttribute('aria-pressed', String(x === b && !!chosenSlot)));
+            showChosen();
+          });
+          tBox.append(b);
+        });
+      };
+      days.forEach((d, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = d.label; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          curDay = i; chosenSlot = '';
+          $$('button', dBox).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          renderTimes(); showChosen();
+        });
+        dBox.append(b);
+      });
+      slotBox.hidden = false;
+      resetSlots = () => { chosenSlot = ''; curDay = -1; $$('button', dBox).forEach(x => x.setAttribute('aria-pressed', 'false')); tBox.textContent = ''; showChosen(); };
+    }
+  }
+
   // форма
   const form = $('#leadForm');
   form && form.addEventListener('submit', async e => {
@@ -108,7 +170,7 @@ const TG_LINK = 'https://t.me/vzrosleniee';
     if (!payload.name.trim() || !payload.contact.trim()) { msg.textContent = 'Укажите имя и телефон или Telegram.'; return; }
     if (!form.consent.checked) { msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
     payload.phone = payload.contact;
-    payload.comment = 'Интерес: ' + payload.service + (payload.comment ? '. ' + payload.comment : '');
+    payload.comment = (chosenSlot ? 'Окно: ' + chosenSlot + '\n' : '') + 'Интерес: ' + payload.service + (payload.comment ? '. ' + payload.comment : '');
     delete payload.consent;
     const tgText = 'Заявка с сайта. Имя: ' + payload.name + '. Контакт: ' + payload.contact + '. ' + payload.comment;
     const tgLink = TG_LINK + '?text=' + encodeURIComponent(tgText);
@@ -117,7 +179,7 @@ const TG_LINK = 'https://t.me/vzrosleniee';
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      msg.textContent = 'Заявка отправлена. Ольга свяжется с вами.'; form.reset();
+      msg.textContent = 'Заявка отправлена. Ольга свяжется с вами.'; form.reset(); resetSlots();
     } catch (err) {
       console.error(err);
       msg.textContent = 'Заявка не ушла автоматически. Отправьте её одним касанием в Telegram: ';

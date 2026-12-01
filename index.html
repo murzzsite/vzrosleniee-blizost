@@ -54,7 +54,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="owl-mark" viewBox="0 0 48 48">
-    <path d="M8 12 14 4 20 10ZM40 12 34 4 28 10Z" fill="var(--ink)"/>
+    <path d="M7 21 10 3 23 11ZM41 21 38 3 25 11Z" fill="var(--ink)"/>
     <ellipse cx="24" cy="26" rx="17" ry="18" fill="var(--ink)"/>
     <circle cx="17" cy="23" r="6.5" fill="var(--paper)"/><circle cx="31" cy="23" r="6.5" fill="var(--paper)"/>
     <circle cx="17" cy="23" r="2.6" fill="var(--ink)"/><circle cx="31" cy="23" r="2.6" fill="var(--ink)"/>
@@ -87,6 +87,7 @@
   <div class="wrap hero__grid">
     <div class="hero__txt">
       <h1 data-wave data-wave-min="380" data-wave-max="720" data-wave-radius="130">Когда близость пропала, а разговоры идут по кругу</h1>
+      <p class="hero__exp">Клинический опыт: психиатрия и психотерапия, Красный Крест</p>
       <p class="hero__lead">Психолог и психоаналитик Ольга Антонова. Отношения, тревога, детско-родительские сценарии, психосоматика. Бережно, глубоко и без осуждения.</p>
       <p class="hero__for">Для тех, кто в паре и устал от молчания и ссор. И для тех, кто пока один и спрашивает себя: почему я выбираю не тех?</p>
       <div class="hero__cta">
@@ -99,7 +100,7 @@
       </ul>
     </div>
     <div class="hero__art">
-      <svg class="owl" id="owl" viewBox="0 0 420 460" role="img" aria-label="Иллюстрация: сова сидит на стопке старых книг рядом с горящей свечой">
+      <svg class="owl" id="owl" viewBox="0 0 420 460" role="img" aria-label="Иллюстрация: сова сидит на стопке старых книг рядом с тёплым фонарём">
         <defs>
           <radialGradient id="glow" cx="50%" cy="50%" r="50%">
             <stop offset="0" stop-color="#F6C46A" stop-opacity=".55"/>
@@ -138,15 +139,17 @@
         <path d="M190 200 177 222 190 242 203 222Z" fill="#E8A23A"/>
         <!-- лапы -->
         <g fill="#E8A23A"><path d="M150 332q-4 8 0 12 6-2 6-12ZM162 334q0 9 6 11 3-5-2-11ZM214 334q-1 9 5 11 4-5-1-11ZM226 332q0 10 6 12 4-5-1-12Z"/></g>
-        <!-- свеча -->
+        <!-- фонарь -->
         <g class="candle">
-          <rect x="316" y="262" width="30" height="70" rx="4" fill="#FAF3E3" stroke="#D7C9A8" stroke-width="2"/>
-          <path d="M318 270q6 14 12 6t14 4" fill="none" stroke="#EAD9B0" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="331" cy="334" rx="30" ry="7" fill="#8C95BF"/>
-          <path d="M331 262v-8" stroke="#1C2142" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="331" cy="334" rx="34" ry="7" fill="#8C95BF"/>
+          <path d="M320 226a11 11 0 0 1 22 0" fill="none" stroke="#2C336A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M311 248 331 230 351 248Z" fill="#2C336A"/>
+          <path d="M315 248h32l5 64q1 8-7 8h-28q-8 0-7-8Z" fill="#FFF1C9" fill-opacity=".62" stroke="#E8A23A" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M331 248v72M323 248l-3 72M339 248l3 72" stroke="#2C336A" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+          <rect x="309" y="318" width="44" height="14" rx="5" fill="#2C336A"/>
           <g class="flame">
-            <path d="M331 208C350 230 348 250 331 256C314 250 312 230 331 208Z" fill="#F2B04A"/>
-            <path d="M331 228C340 238 339 248 331 252C323 248 322 238 331 228Z" fill="#FFF1C9"/>
+            <path d="M331 262C343 277 342 292 331 299C320 292 319 277 331 262Z" fill="#F2B04A"/>
+            <path d="M331 278C337 285 336 293 331 296C326 293 325 285 331 278Z" fill="#FFF1C9"/>
           </g>
         </g>
       </svg>
@@ -183,9 +186,23 @@
         <polygon id="cone" points="400,70 120,440 680,440" fill="url(#cone)" opacity="0"/>
         <circle id="sglow" cx="400" cy="62" r="150" fill="url(#sg)" opacity=".25"/>
         <g class="s-candle">
-          <rect x="390" y="40" width="20" height="46" rx="3" fill="#FAF3E3" stroke="#D7C9A8" stroke-width="2"/>
-          <path d="M400 40v-6" stroke="#1C2142" stroke-width="2" stroke-linecap="round"/>
-          <g class="flame"><path d="M400 6C414 22 412 34 400 38C388 34 386 22 400 6Z" fill="#F2B04A"/><path d="M400 20C406 27 405 33 400 36C395 33 394 27 400 20Z" fill="#FFF1C9"/></g>
+          <path d="M400 0v14" stroke="#2C336A" stroke-width="2.5"/>
+          <path d="M390 24a10 10 0 0 1 20 0" fill="none" stroke="#2C336A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M378 40 400 20 422 40Z" fill="#2C336A"/>
+          <path d="M382 40h36l5 40q1 7-6 7h-34q-7 0-6-7Z" fill="#FFF1C9" fill-opacity=".7" stroke="#E8A23A" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M400 40v47M391 40l-3 47M409 40l3 47" stroke="#2C336A" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <rect x="376" y="84" width="48" height="10" rx="4" fill="#2C336A"/>
+          <g class="flame"><path d="M400 46C410 57 409 68 400 74C391 68 390 57 400 46Z" fill="#F2B04A"/><path d="M400 58C405 63 404 69 400 72C396 69 395 63 400 58Z" fill="#FFF1C9"/></g>
+        </g>
+        <g class="s-owl">
+          <path d="M462 0v90M538 0v90" stroke="#2C336A" stroke-width="1.5" opacity=".6"/>
+          <rect x="452" y="94" width="96" height="7" rx="3.5" fill="#7480B6"/>
+          <path d="M475 70 479 46 494 58ZM525 70 521 46 506 58Z" fill="#39407A"/>
+          <ellipse cx="500" cy="78" rx="26" ry="24" fill="#39407A"/>
+          <ellipse cx="500" cy="88" rx="14" ry="10" fill="#DCE2F2"/>
+          <circle cx="490" cy="70" r="9" fill="#FAFAF8" stroke="#E8A23A" stroke-width="2"/><circle cx="510" cy="70" r="9" fill="#FAFAF8" stroke="#E8A23A" stroke-width="2"/>
+          <circle cx="487" cy="71" r="4" fill="#1C2142"/><circle cx="507" cy="71" r="4" fill="#1C2142"/>
+          <path d="M500 75 496 81 500 86 504 81Z" fill="#E8A23A"/>
         </g>
         <path id="thread" d="" fill="none" stroke="#1C2142" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <g id="nodeA"><circle cx="118" cy="300" r="44" fill="#FAFAF8" stroke="#1C2142" stroke-width="3"/><text x="118" y="308" text-anchor="middle" font-family="Onest, sans-serif" font-size="20" fill="#1C2142">вы</text></g>
@@ -285,8 +302,13 @@
   <div class="wrap about__grid">
     <div class="about__txt" data-reveal>
       <h2>Об Ольге</h2>
+      <div class="about__exp">
+        <h3>Клинический опыт</h3>
+        <p>Долгосрочный опыт работы в клиниках психиатрии и психотерапии, опыт помощи в Красном Кресте (ПТСР, кризисы, смерть, развод). Помогает не только в «лёгких» случаях, но и с тревогой, страхами, депрессией, навязчивыми мыслями, сложностями в отношениях, в творчестве, в выборе, при необходимости в тандеме с врачами. Собственное прохождение личной терапии и супервизий.</p>
+      </div>
       <p>Я Ольга Антонова, психолог и психоаналитик. Работаю с отношениями, тревогой, детско-родительскими сценариями и психосоматикой. Принимаю в Новосибирске и онлайн.</p>
       <p>Моя задача не поторопить вас и не оценить, а помочь услышать, что происходит под словами и поступками. Бережно, глубоко и без осуждения.</p>
+      <div class="about__photo" aria-hidden="true"><!-- ЗАМЕНИТЬ НА ФОТО: <img src="img/olga.jpg" alt="Ольга Антонова"> (см. README) --><span>О</span></div>
       <p class="about__note">Консультация не заменяет медицинскую помощь. Если вам плохо прямо сейчас, обратитесь в службу экстренной помощи по номеру 112.</p>
     </div>
     <div class="about__links" data-reveal>
@@ -320,6 +342,13 @@
       <a class="btn btn--ghost" href="https://t.me/vzrosleniee" target="_blank" rel="noopener" data-magnetic>Написать в Telegram</a>
     </div>
     <form class="fm" id="leadForm" novalidate data-reveal>
+      <fieldset class="slots" id="slots" hidden>
+        <legend>Выберите удобное окно для беседы</legend>
+        <p class="slots__hint">Время московское (МСК), для Новосибирска прибавьте 4 часа. Можно не выбирать: тогда Ольга предложит время сама.</p>
+        <div class="slots__days" id="slotDays" role="group" aria-label="День"></div>
+        <div class="slots__times" id="slotTimes" role="group" aria-label="Время, МСК"></div>
+        <p class="slots__chosen" id="slotChosen" aria-live="polite"></p>
+      </fieldset>
       <label>Как к вам обращаться<input type="text" name="name" autocomplete="name" required></label>
       <label>Телефон или Telegram<input type="text" name="contact" autocomplete="tel" required placeholder="+7… или @ник"></label>
       <label>Что вас интересует

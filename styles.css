@@ -48,6 +48,7 @@ p{margin:0 0 1em}
 .hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px);overflow:hidden}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(34px,5.4vw,68px);font-weight:380;line-height:1.04;letter-spacing:-.035em;margin-bottom:.45em}
+.hero__exp{display:inline-block;margin:0 0 1em;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;font-weight:500;color:var(--ink-soft)}
 .hero__lead{font-size:clamp(18px,1.6vw,21px);max-width:34em}
 .hero__for{max-width:34em;color:var(--ink-soft);font-size:17px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
@@ -175,6 +176,25 @@ details p{padding:0 0 22px;margin:0;color:var(--ink-soft);max-width:36em}
 .fm__msg{margin:0;min-height:1.4em;font-size:15px}
 .fm__msg a{color:var(--flame-deep);font-weight:600}
 
+/* about: клинический опыт и фото */
+.about__exp{margin:0 0 28px;padding:22px 24px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--flame);border-radius:16px}
+.about__exp h3{font-size:22px;margin-bottom:10px}
+.about__exp p{margin:0;max-width:none;font-size:18px}
+.about__photo{width:88px;height:88px;margin-top:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:500 40px/1 var(--font-display)}
+
+/* запись: окна */
+.slots{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+.slots[hidden]{display:none}
+.slots legend{padding:0;font-size:15px;font-weight:500;margin-bottom:6px}
+.slots__hint{margin:0;font-size:14px;color:var(--ink-soft)}
+.slots__days{display:flex;flex-wrap:wrap;gap:8px}
+.slots__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{min-height:44px;padding:0 14px;border:1.5px solid rgba(28,33,66,.3);border-radius:999px;background:#fff;color:var(--ink);font:500 16px/1.2 var(--font-text);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.slots button:hover{border-color:var(--ink)}
+.slots__days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.slots__times button[aria-pressed=true]{background:var(--flame);border-color:var(--flame);color:var(--ink);font-weight:600}
+.slots__chosen{margin:0;min-height:1.4em;font-size:15px;font-weight:600;color:var(--flame-deep)}
+
 /* footer */
 .ft{background:var(--ink);color:#D5DAEE;padding:28px 0;font-size:15px}
 .ft__in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
@@ -218,4 +238,5 @@ details p{padding:0 0 22px;margin:0;color:var(--ink-soft);max-width:36em}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .owl .glow,.owl .flame,.s-candle .flame,.owl .lid{animation:none}
+  .slots button{transition:none}
 }
