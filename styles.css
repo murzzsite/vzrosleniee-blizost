@@ -181,7 +181,7 @@ details p{padding:0 0 22px;margin:0;color:var(--ink-soft);max-width:36em}
 .about__exp h3{font-size:22px;margin-bottom:10px}
 .about__exp p{margin:0;max-width:none;font-size:18px}
 .about__photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.about__photo{overflow:hidden;width:96px;height:96px;margin-top:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:500 40px/1 var(--font-display)}
+.about__photo{overflow:hidden;width:136px;height:136px;flex:none;margin-top:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:500 40px/1 var(--font-display)}
 
 /* запись: окна */
 .slots{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
@@ -227,6 +227,7 @@ details p{padding:0 0 22px;margin:0;color:var(--ink-soft);max-width:36em}
   .step p{font-size:17px}
 }
 @media (max-width:560px){
+  .about__photo{width:110px;height:110px}
   body{font-size:17px}
   .logo__txt i{display:none}
   .hero__cta .btn{width:100%}
