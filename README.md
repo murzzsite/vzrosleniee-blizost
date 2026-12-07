@@ -8,3 +8,6 @@
 
 ## Фото в блоке «Об Ольге»
 Сейчас на месте фото круглая монограмма «О» (блок `.about__photo` в `index.html`). Когда будет фото: положить файл в `img/olga.jpg`, заменить `<span>О</span>` на `<img src="img/olga.jpg" alt="Ольга Антонова">`, добавить в `styles.css` правило `.about__photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}` и убрать `aria-hidden`.
+
+
+Закрытые даты: массив CLOSED в script.js (ДД.ММ), например const CLOSED = ['22.12']; в эти дни окон на сайте нет.
