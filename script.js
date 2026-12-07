@@ -12,7 +12,7 @@ const SLOTS = {
   'воскресенье': ['15:00', '15:15', '15:30', '15:45', '16:00', '16:15', '16:30', '16:45']
 };
 // Закрытые даты (ДД.ММ): в эти дни окон нет, например ['22.12'].
-const CLOSED = [];
+const CLOSED = ['07.12', '08.12'];
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
