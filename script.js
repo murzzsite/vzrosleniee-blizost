@@ -13,6 +13,15 @@ const SLOTS = {
 };
 // Закрытые даты (ДД.ММ): в эти дни окон нет, например ['22.12'].
 const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
+// Записаться можно не позднее чем за столько часов до начала беседы.
+const MIN_LEAD_HOURS = 7;
+// day: полночь даты по календарю МСК (Date.UTC), time: "ЧЧ:ММ" МСК, now: Date.now().
+// Секунды отбрасываются: окно 16:00 доступно до 9:00 включительно.
+const slotOpen = (day, time, now = Date.now()) => {
+  const [h, m] = time.split(':');
+  const start = day + ((+h - 3) * 60 + +m) * 60000; // МСК = UTC+3
+  return start - Math.floor(now / 60000) * 60000 >= MIN_LEAD_HOURS * 3600000;
+};
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -111,7 +120,7 @@ const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
 
 
   // окна для записи (время МСК)
-  let chosenSlot = '';
+  let chosenSlot = '', chosenDay = 0, chosenTime = '';
   let resetSlots = () => {};
   const slotBox = $('#slots');
   if (slotBox) {
@@ -119,15 +128,14 @@ const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
     const SH = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     const pad = n => String(n).padStart(2, '0');
     const msk = new Date(Date.now() + 3 * 3600 * 1000); // «сейчас» по Москве в UTC-геттерах
-    const nowMin = msk.getUTCHours() * 60 + msk.getUTCMinutes();
     const days = [];
     for (let i = 0; i < 14; i++) {
       const d = new Date(Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate() + i));
       const wd = d.getUTCDay();
       let times = (SLOTS[WD[wd]] || []).filter(t => /^\d{1,2}:\d{2}$/.test(t));
-      if (i === 0) times = times.filter(t => { const [h, m] = t.split(':'); return +h * 60 + +m >= nowMin + 60; });
+      times = times.filter(t => slotOpen(d.getTime(), t));
       const dm = pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1);
-      if (times.length && !CLOSED.includes(dm)) days.push({ label: SH[wd] + ' ' + dm, full: WD[wd] + ' ' + dm, times });
+      if (times.length && !CLOSED.includes(dm)) days.push({ date: d.getTime(), label: SH[wd] + ' ' + dm, full: WD[wd] + ' ' + dm, times });
     }
     if (days.length) {
       const dBox = $('#slotDays'), tBox = $('#slotTimes'), out = $('#slotChosen');
@@ -135,12 +143,13 @@ const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
       const showChosen = () => { out.textContent = chosenSlot ? 'Окно: ' + chosenSlot : ''; };
       const renderTimes = () => {
         tBox.textContent = '';
-        days[curDay].times.forEach(t => {
+        days[curDay].times.filter(t => slotOpen(days[curDay].date, t)).forEach(t => {
           const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
           const val = days[curDay].full + ', ' + t + ' МСК';
           b.setAttribute('aria-pressed', String(val === chosenSlot));
           b.addEventListener('click', () => {
             chosenSlot = chosenSlot === val ? '' : val;
+            chosenDay = days[curDay].date; chosenTime = t;
             $$('button', tBox).forEach(x => x.setAttribute('aria-pressed', String(x === b && !!chosenSlot)));
             showChosen();
           });
@@ -182,6 +191,11 @@ const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
     msg.textContent = '';
     if (!payload.name.trim() || !payload.contact.trim()) { msg.textContent = 'Укажите имя и телефон или Telegram.'; return; }
     if (!form.consent.checked) { msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
+    if (chosenSlot && !slotOpen(chosenDay, chosenTime)) {
+      resetSlots();
+      msg.textContent = 'Это время уже закрыто: записаться можно не позднее чем за 7 часов до начала. Выберите другое окно.';
+      return;
+    }
     payload.phone = payload.contact;
     payload.comment = (chosenSlot ? 'Окно: ' + chosenSlot + '\n' : '') + 'Интерес: ' + payload.service + (payload.comment ? '. ' + payload.comment : '');
     delete payload.consent;
