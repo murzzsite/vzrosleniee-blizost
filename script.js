@@ -12,7 +12,7 @@ const SLOTS = {
   'воскресенье': ['15:00', '15:15', '15:30', '15:45', '16:00', '16:15', '16:30', '16:45']
 };
 // Закрытые даты (ДД.ММ): в эти дни окон нет, например ['22.12'].
-const CLOSED = ['07.12', '08.12'];
+const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -160,6 +160,17 @@ const CLOSED = ['07.12', '08.12'];
       resetSlots = () => { chosenSlot = ''; curDay = -1; $$('button', dBox).forEach(x => x.setAttribute('aria-pressed', 'false')); tBox.textContent = ''; showChosen(); };
     }
   }
+
+  // видео: плеер RUTUBE грузится только по нажатию
+  $$('[data-video]').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://rutube.ru/play/embed/' + b.dataset.video;
+    f.title = b.dataset.title;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    f.addEventListener('load', () => f.contentWindow.postMessage(JSON.stringify({ type: 'player:play', data: {} }), 'https://rutube.ru'));
+    b.replaceWith(f);
+  }));
 
   // форма
   const form = $('#leadForm');
