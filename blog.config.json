@@ -1,0 +1,41 @@
+{
+  "siteName": "Ольга Антонова",
+  "siteUrl": "https://vzrosleniee.ru",
+  "lang": "ru",
+  "repo": "murzzsite/vzrosleniee-blizost",
+  "ref": "Q5LUG6GPMP",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи психолога Ольги Антоновой об отношениях, близости и тревоге",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Ольга Антонова",
+    "jobTitle": "психолог, психоаналитик",
+    "type": "Person"
+  },
+  "ctaTitle": "Хотите обсудить свою ситуацию?",
+  "ctaText": "Первая беседа 10 минут бесплатно: можно познакомиться и понять, подходит ли вам такой формат.",
+  "ctaButton": "Записаться на беседу",
+  "ctaUrl": "/#contact",
+  "disclaimer": "Статья носит информационный характер и не заменяет консультацию специалиста и медицинскую помощь. Если вам плохо прямо сейчас, позвоните 112.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html",
+    "/stati/",
+    "/stati/seks-v-brake.html"
+  ],
+  "indexNowKey": "767a8df8a55146a5e522e81d2e6eea30",
+  "previewSecret": "6f72efffbc32ea9b",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--mk-surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--mk-muted)",
+    "line": "var(--line)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)"
+  }
+}
