@@ -14,7 +14,7 @@
     var box = document.createElement('div'); box.className = 'ck'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Уведомление о cookie');
     var p = document.createElement('p');
     p.appendChild(document.createTextNode('Сайт использует cookie и локальное хранилище браузера для работы страниц. Продолжая пользоваться сайтом, вы с этим соглашаетесь. '));
-    var a = document.createElement('a'); a.href = 'privacy.html'; a.textContent = 'Подробнее'; p.appendChild(a);
+    var a = document.createElement('a'); a.href = '/privacy.html'; a.textContent = 'Подробнее'; p.appendChild(a);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Понятно';
     b.addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} box.remove(); });
     box.appendChild(p); box.appendChild(b); document.body.appendChild(box);
