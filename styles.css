@@ -192,6 +192,7 @@ details p{padding:0 0 22px;margin:0;color:var(--ink-soft);max-width:36em}
 .slots__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .slots button{min-height:44px;padding:0 14px;border:1.5px solid rgba(28,33,66,.3);border-radius:999px;background:#fff;color:var(--ink);font:500 16px/1.2 var(--font-text);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .slots button:hover{border-color:var(--ink)}
+.slots__times button:not([aria-pressed=true]){background:#E3E1DC;border-color:#B9B6AE}
 .slots__days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .slots__times button[aria-pressed=true]{background:var(--flame);border-color:var(--flame);color:var(--ink);font-weight:600}
 .slots__chosen{margin:0;min-height:1.4em;font-size:15px;font-weight:600;color:var(--flame-deep)}

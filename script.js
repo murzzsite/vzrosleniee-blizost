@@ -14,7 +14,7 @@ const SLOTS = {
 // Закрытые даты (ДД.ММ): в эти дни окон нет, например ['22.12'].
 const CLOSED = ['07.12', '08.12', '22.12', '28.12', '29.12', '30.12', '31.12'];
 // Записаться можно не позднее чем за столько часов до начала беседы.
-const MIN_LEAD_HOURS = 7;
+const MIN_LEAD_HOURS = 24;
 // day: полночь даты по календарю МСК (Date.UTC), time: "ЧЧ:ММ" МСК, now: Date.now().
 // Секунды отбрасываются: окно 16:00 доступно до 9:00 включительно.
 const slotOpen = (day, time, now = Date.now()) => {
@@ -193,7 +193,7 @@ const slotOpen = (day, time, now = Date.now()) => {
     if (!form.consent.checked) { msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
     if (chosenSlot && !slotOpen(chosenDay, chosenTime)) {
       resetSlots();
-      msg.textContent = 'Это время уже закрыто: записаться можно не позднее чем за 7 часов до начала. Выберите другое окно.';
+      msg.textContent = 'Это время уже закрыто: записаться можно не позднее чем за 24 часа до начала. Выберите другое окно.';
       return;
     }
     payload.phone = payload.contact;
