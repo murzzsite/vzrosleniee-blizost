@@ -128,6 +128,8 @@ function loadChrome() {
   indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const grab = re => { const m = indexHtml.match(re); return m ? rewrite(m[0]) : ''; };
   headerHtml = grab(/<header[\s\S]*?<\/header>/i);
+  // скрытый SVG-спрайт из index.html (значок логотипа), без него в шапке блога пусто
+  headerHtml = ((indexHtml.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/i) || [''])[0]) + headerHtml;
   footerHtml = grab(/<footer[\s\S]*?<\/footer>/i);
   metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
