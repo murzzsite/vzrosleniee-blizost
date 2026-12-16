@@ -1,6 +1,6 @@
 {
   "site": "https://vzrosleniee.ru",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "awaiting": [
     {
       "slug": "pervaya-vstrecha-s-psihologom",
@@ -9,14 +9,6 @@
       "description": "Как проходит знакомство и первая консультация, что говорить, если трудно начать, и по каким признакам понять, подходит ли вам этот специалист.",
       "reading_time": "5 мин чтения",
       "preview_url": "https://vzrosleniee.ru/blog/preview/28a7044ff88f/pervaya-vstrecha-s-psihologom/"
-    },
-    {
-      "slug": "pochemu-vybirayu-ne-teh",
-      "path": "articles/pochemu-vybirayu-ne-teh.md",
-      "title": "«Почему я выбираю не тех»: откуда берётся повторение",
-      "description": "Отношения заканчиваются одинаково, а новые начинаются так же. Откуда берётся повторяющийся выбор партнёра и что с этим можно сделать вместе с психологом.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://vzrosleniee.ru/blog/preview/86edd52c48fe/pochemu-vybirayu-ne-teh/"
     },
     {
       "slug": "razgovory-perehodyat-v-skandal",
@@ -28,5 +20,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "pochemu-vybirayu-ne-teh",
+      "title": "«Почему я выбираю не тех»: откуда берётся повторение",
+      "url": "https://vzrosleniee.ru/blog/pochemu-vybirayu-ne-teh/",
+      "date": "2026-12-16"
+    }
+  ]
 }
