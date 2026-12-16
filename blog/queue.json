@@ -9,14 +9,6 @@
       "description": "Как проходит знакомство и первая консультация, что говорить, если трудно начать, и по каким признакам понять, подходит ли вам этот специалист.",
       "reading_time": "5 мин чтения",
       "preview_url": "https://vzrosleniee.ru/blog/preview/28a7044ff88f/pervaya-vstrecha-s-psihologom/"
-    },
-    {
-      "slug": "razgovory-perehodyat-v-skandal",
-      "path": "articles/razgovory-perehodyat-v-skandal.md",
-      "title": "Когда любой разговор в паре переходит в скандал",
-      "description": "Почему обычный разговор с партнёром заканчивается ссорой или молчанием, что можно заметить дома и когда стоит прийти на консультацию к психологу.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://vzrosleniee.ru/blog/preview/39247751fc7f/razgovory-perehodyat-v-skandal/"
     }
   ],
   "scheduled": [],
@@ -25,6 +17,12 @@
       "slug": "pochemu-vybirayu-ne-teh",
       "title": "«Почему я выбираю не тех»: откуда берётся повторение",
       "url": "https://vzrosleniee.ru/blog/pochemu-vybirayu-ne-teh/",
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "razgovory-perehodyat-v-skandal",
+      "title": "Когда любой разговор в паре переходит в скандал",
+      "url": "https://vzrosleniee.ru/blog/razgovory-perehodyat-v-skandal/",
       "date": "2026-12-16"
     }
   ]
