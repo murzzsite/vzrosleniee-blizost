@@ -279,7 +279,7 @@ if (MARK.test(indexHtml)) {
 }
 
 const NAVMARK = /<!-- BLOGNAV:START -->[\s\S]*?<!-- BLOGNAV:END -->/;
-if (NAVMARK.test(nextIndex)) nextIndex = nextIndex.replace(NAVMARK, () => `<!-- BLOGNAV:START -->${published.length ? '<a href="blog/">Блог</a>' : ''}<!-- BLOGNAV:END -->`);
+if (NAVMARK.test(nextIndex)) nextIndex = nextIndex.replace(NAVMARK, () => `<!-- BLOGNAV:START -->${published.length ? '<a href="blog/" data-roll>Блог</a>' : ''}<!-- BLOGNAV:END -->`);
 if (nextIndex !== indexHtml) fs.writeFileSync(path.join(ROOT, 'index.html'), nextIndex);
 loadChrome();
 
