@@ -1,18 +1,15 @@
 {
   "site": "https://vzrosleniee.ru",
   "updated": "2026-12-17",
-  "awaiting": [
-    {
-      "slug": "pervaya-vstrecha-s-psihologom",
-      "path": "articles/pervaya-vstrecha-s-psihologom.md",
-      "title": "Первая встреча с психологом: что говорить и чего ждать",
-      "description": "Как проходит знакомство и первая консультация, что говорить, если трудно начать, и по каким признакам понять, подходит ли вам этот специалист.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://vzrosleniee.ru/blog/preview/28a7044ff88f/pervaya-vstrecha-s-psihologom/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [],
   "published": [
+    {
+      "slug": "pervaya-vstrecha-s-psihologom",
+      "title": "Первая встреча с психологом: что говорить и чего ждать",
+      "url": "https://vzrosleniee.ru/blog/pervaya-vstrecha-s-psihologom/",
+      "date": "2026-12-17"
+    },
     {
       "slug": "pochemu-vybirayu-ne-teh",
       "title": "«Почему я выбираю не тех»: откуда берётся повторение",
