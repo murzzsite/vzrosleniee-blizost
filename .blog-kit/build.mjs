@@ -131,7 +131,7 @@ function loadChrome() {
   // скрытый SVG-спрайт из index.html (значок логотипа), без него в шапке блога пусто
   headerHtml = ((indexHtml.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/i) || [''])[0]) + headerHtml;
   footerHtml = grab(/<footer[\s\S]*?<\/footer>/i);
-  metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
+  metrika = grab(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i);
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
     .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
